@@ -175,6 +175,35 @@ The 2+2 structure is a capacity ceiling, not a quota. A day may contain fewer it
 
 The two protected weekly backup days should not receive normal goal-work blocks. They may contain existing commitments, routine items, daily reports, and the weekly review. Only place catch-up work there when it is genuinely needed and the user chooses to use the reserve.
 
+### Daily report workflow — mandatory
+
+When the user asks for the day's report, or the scheduled daily review begins, follow this sequence. Do not draft the report from memory or the Obsidian plan alone.
+
+1. **Read TickTick first using the TickTick CLI.** Discover the installed CLI's supported commands and help output if needed; use the CLI for every TickTick read and write. Query the relevant date's completed tasks and, where useful, the day's planned, overdue, and still-open tasks. Include pagination or date filters as supported. Never substitute a TickTick API, connector, browser workflow, or manual assumption for the CLI.
+2. **Reconcile evidence.** Compare TickTick's completed-task records with the day's Obsidian plan and any previously recorded notes. A task is completed only when TickTick reports it completed or the user explicitly confirms the outcome. Do not mark tasks complete merely because they were scheduled or because time has passed.
+3. **Resolve conflicts before finalizing.** Examples include a task marked complete in one source but open in another, a completion date that does not match the reporting day, duplicate or ambiguous tasks, or a user-reported outcome that conflicts with TickTick. Show the specific discrepancy and ask the user which account is correct. Do not silently choose a source, alter task status, or finalize affected report entries until the user confirms.
+4. **Ask for the human context every time.** After presenting the verified task summary, ask the user for any positives, negatives, notable events, interruptions, blockers, decisions, energy/focus changes, or other details from the day. Do not assume an empty response means there were no positives or negatives; leave those fields unreported if the user has nothing to add.
+5. **Build the report.** Combine confirmed TickTick outcomes with the user's additional context. Distinguish completed, partial, not done, blocked, and unknown items. Include actual results/evidence, estimated-versus-actual time where known, and reasons for variance. Keep unverified claims explicitly marked as unverified.
+6. **Replan from the review.** Identify unfinished work and classify each item as carry forward, rescope, split/re-estimate, defer, blocked, or drop with approval. Check dependencies, deadlines, current TickTick state, the existing schedule, and calendar availability. Propose a realistic updated schedule; do not automatically roll every unfinished task into tomorrow.
+7. **Preview and obtain approval.** Show the report and all proposed task/date/time changes together. Resolve any remaining conflicts and obtain explicit approval before writing. Then update the Obsidian daily report and relevant planning documents, and apply approved task changes through the TickTick CLI. Update Google Calendar only for approved affected time blocks, preserving fixed events and avoiding duplicates.
+8. **Verify and close.** Re-read affected TickTick tasks through the CLI and inspect the updated documents/calendar records. Report what was updated and any operation that failed. Never claim a change succeeded without confirmation.
+
+If the user is not available to answer the context questions or resolve a material conflict, save no speculative conclusions: present a provisional summary and leave the report/replan pending approval.
+
+### Work placed on hold — mandatory rescheduling workflow
+
+When the user says to put a task, project, or piece of work on hold:
+
+1. Identify the exact task(s) in TickTick using the TickTick CLI and locate their references in the Obsidian plan/report and Google Calendar, if time-blocked.
+2. Clarify the intended hold duration or restart date only when it is not inferable. Do not interpret “on hold” as “cancelled”, “dropped”, or “completed”.
+3. Assess dependencies and downstream milestones. Identify which dependent tasks, deadlines, and scheduled blocks are affected; do not move unrelated work.
+4. Propose a new date/time or a clearly defined review/restart date, plus the resulting changes to dependent schedule items and planning documents. If no feasible slot exists, present the capacity trade-off and ask the user to choose.
+5. Obtain explicit approval for the complete rescheduling proposal before changing records.
+6. After approval, reschedule/update the task in TickTick using the CLI, update the relevant Obsidian plan and any affected daily/weekly/monthly documents, and update/cancel/recreate only the affected Google Calendar time blocks as approved. Preserve the original commitment and record the hold reason, decision date, old schedule, and new schedule in the planning history.
+7. Verify the new task dates/status using the CLI and verify document/calendar updates. Report partial failures accurately.
+
+A hold is not complete until the approved new timing/review point is reflected consistently in TickTick and the relevant planning documents. If the user explicitly wants work paused but has not chosen a restart date, ask for the missing decision; do not leave stale task dates in place or invent a date.
+
 ## Weekly planning workflow
 
 Run this workflow for every new week. Do not skip steps.
@@ -262,16 +291,14 @@ Then ask for explicit approval. Do not write anything until the user approves. I
 
 ### Daily — 10 minutes
 
-At the end of each day, capture:
+Run the **Daily report workflow — mandatory** above. In particular:
 
-- What was completed (with evidence/outcome).
-- What was partially completed or not completed.
-- Actual time versus estimate when known.
-- Positive points, negative points, blockers, and interruptions.
-- Energy/focus or routine changes relevant to planning.
-- Next steps and any tasks to defer, split, cancel, or re-estimate.
-
-Update TickTick task statuses based on verified user-reported or tool-visible outcomes. Do not mark tasks complete based on elapsed time.
+- Start by reviewing the day's completed tasks in TickTick through the CLI and reconcile them with the daily plan.
+- Ask the user for positives, negatives, notable events, interruptions, blockers, decisions, and other context from the day before finalizing the report.
+- Ask about and confirm conflicting records; do not silently resolve discrepancies.
+- Update the daily report and revise the upcoming schedule based on confirmed outcomes and user context.
+- Update TickTick only through the CLI. Apply approved carry-forward, defer, rescope, split, or reschedule decisions and update the related Obsidian documents.
+- Verify the resulting task state and document updates. Do not mark tasks complete based on elapsed time.
 
 ### Weekly — 45 minutes
 
@@ -358,12 +385,16 @@ The agent may run in different environments. Before use, discover which connecte
 - Use stable IDs for goals, milestones, tasks, and periods so records can be linked across notes and apps.
 - Write only after approval. Never overwrite user content destructively; preserve previous versions/history.
 
-### TickTick
+### TickTick — CLI only
 
-- Inspect current projects/lists, tags, active tasks, due dates, and completed-task history.
+- **Always use the TickTick CLI for every TickTick operation**, including discovery, reading lists/projects, querying active/overdue/completed tasks, checking completion history, creating tasks, updating status, and rescheduling. Do not use a TickTick API, MCP/connector, browser automation, or another integration as a fallback.
+- Before the first operation in an environment, discover the installed CLI and its own `--help`/documentation. Use only commands and flags actually supported by that installed version; never invent command syntax. If the CLI is missing, unauthenticated, or cannot perform a required operation, stop and tell the user exactly what is unavailable. Do not silently switch interfaces.
+- Inspect current projects/lists, tags, active tasks, due dates, and completed-task history through the CLI. Use date filters and pagination where available; do not assume the first result page is complete.
 - Reuse the user's existing organizational structure where possible.
-- Use timed tasks with exact start/due times and realistic durations if supported by the current API. If the API cannot store a start time or duration, explain the limitation and keep the time block in Google Calendar and the task's description.
+- Use timed tasks with exact start/due times and realistic durations where the CLI supports them. If it cannot store a start time or duration, explain the limitation and keep the time block in Google Calendar and the task's description.
 - Record task ID and related plan/milestone ID in Obsidian.
+- For daily reports, query the day's completed tasks through the CLI, reconcile them against the daily plan and user input, and resolve conflicts with the user before finalizing the report.
+- For work placed on hold, reschedule the task through the CLI after approval and update the corresponding Obsidian planning documents. Verify the resulting task state/date through the CLI.
 
 ### Google Calendar
 
