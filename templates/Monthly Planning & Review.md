@@ -1,29 +1,41 @@
 ---
 type: monthly-plan-review
 status: draft
-month: {{date}}
-period_start: 
-period_end: 
-parent_year: 
+month:
+period_start:
+period_end:
+parent_year:
 goal_ids: []
 ---
 
-# Monthly Planning & Review — {{date}}
+# Monthly Planning & Review
+
+## Mandatory previous-month gate
+
+- **Previous month:**
+- **Previous month's review exists:** Yes / No
+- **Previous month's review completed:** Yes / No / Pending
+- **Missing reports / unknown outcomes resolved:** Yes / No / Not applicable
+- **Previous-month evaluation completed:** Yes / No / Pending
+- **New month plan may be finalized:** Yes / No / Pending
+- **Outstanding blockers:**
+
+> Do not finalize a new month's plan until the previous month's review and evaluation are complete. If source records are missing, request a retrospective and leave the new plan provisional.
 
 ## Plan
 
-**Focus:**  
+**Monthly focus:**
 **Top priorities:**
 
-### Goals
+### Monthly outcomes
 
-- [ ] **Monthly outcome 1:**
+- [ ] **Outcome 1:**
   - Metric / baseline / target:
   - Definition of done:
   - Parent annual goal:
   - Target date:
   - Estimated effort:
-- [ ] **Monthly outcome 2:**
+- [ ] **Outcome 2:**
   - Metric / baseline / target:
   - Definition of done:
   - Parent annual goal:
@@ -34,80 +46,103 @@ goal_ids: []
   - Definition of done:
   - Parent annual goal:
 
-### SMART and achievability check
+### SMART, achievability, and capacity
 
 - **SMART status:**
 - **Achievability rating (1–5 / Not rateable):**
 - **Historical evidence and sample size:**
-- **Available capacity:**
+- **Available sustainable capacity:**
 - **Risks / dependencies:**
+- **Well-being and recovery constraints:**
+- **Priority changes from previous month:**
 
 ### Weekly milestones
 
-| Saturday–Friday week (explicit dates) | Weekly milestone / measurable outcome | Effort | Dependencies | Status |
-|---|---|---:|---|---|
-| Week 1: |  |  |  |  |
-| Week 2: |  |  |  |  |
-| Week 3: |  |  |  |  |
-| Week 4: |  |  |  |  |
-| Week 5 / partial overlap (if applicable): |  |  |  |  |
+| Configured week (explicit dates) | Weekly milestone / measurable outcome | Parent monthly goal | Effort | Dependencies | Status |
+|---|---|---|---:|---|---|
+| Week 1 | | | | | |
+| Week 2 | | | | | |
+| Week 3 | | | | | |
+| Week 4 | | | | | |
+| Week 5 / partial overlap | | | | | |
 
-> Detailed daily time blocks are created one week at a time, after the routine and calendar have been checked.
+> Detailed daily time blocks are created one week at a time after fixed commitments are checked and confirmed.
+
+### Fixed commitments — monthly confirmation
+
+| Date | Commitment / constraint | Start | End | Source | Fixed/movable? | Confirmed? |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+- **Routine reviewed / last confirmed:**
+- **Google Calendar date range checked:**
+- **TickTick dated tasks checked via CLI:**
+- **New/off-calendar commitments asked about:**
+- **User confirmed monthly inventory completeness / date:**
+- **Weekly reconfirmation still required:** Yes / No
 
 ### Backup allocation
 
-- **Monthly reserve target:** 8–10 day-equivalents, rolled up from weekly two-day reserves.
-- **Actual protected buffer dates falling within this month:**
+- **Monthly reserve target:** normally 8–10 day-equivalents, rolled up from weekly reserves.
+- **Actual protected reserve dates/capacity falling within this month:**
 - **Used:**
 - **Remaining:**
-- **No additional monthly buffer added on top of weekly reserves:** Yes / No
+- **Boundary-week dates counted once:** Yes / No
+- **No extra monthly reserve added on top of weekly reserve:** Yes / No
 
-### Fixed commitments / known constraints
-
-| Date | Commitment / constraint | Start | End | Source | Confirmed? |
-|---|---|---|---|---|---|
-|  |  |  |  |  |  |
-
-### Monthly review & planning session
+### Monthly review/planning session
 
 - **60-minute session date/time:**
-- **Calendar event ID:**
 - **TickTick task ID:**
+- **Calendar event ID:**
 
 ## Review
 
-### Positive Points
+### Positive things and enablers
 
-- 
+- **What went well:**
+- **How it affected the user:**
+- **What should be repeated:**
 
-### Negative Points
+### Negative things and obstacles
 
-- 
+- **What happened:**
+- **Effect on the user / work:**
+- **Personal/context or external (as described by user):**
+- **Expected duration / continuation:**
 
 ### Outcomes and evidence
 
 | Monthly goal | Result (Achieved / Partial / Not achieved / Unknown) | Metric / evidence | Reason for variance |
 |---|---|---|---|
-|  |  |  |  |
+| | | | |
 
-### Capacity and execution
+### Capacity, execution, and well-being
 
+- **Goal achievement rate (definition):**
+- **Task completion rate (definition):**
 - **Planned vs actual effort:**
-- **Weekly outcomes achieved:**
+- **Weekly outcomes achieved / known outcomes:**
+- **Estimation accuracy:**
 - **Backup capacity used / remaining:**
-- **Unexpected events / changes in routine:**
-- **Historical performance update:**
+- **Energy/focus/stress observations (user-reported):**
+- **Routine and external changes:**
+- **Historical performance update proposed:**
+- **Evaluation completed:** Yes / No / Pending
 
-## Next Steps
+## Next steps — proposed
 
 - [ ] Carry forward critical unfinished goals:
 - [ ] Re-scope / re-estimate:
 - [ ] Defer non-dependent lower-priority goals:
 - [ ] Update annual milestones:
 - [ ] Set next month's measurable goals:
+- [ ] Confirm next month's fixed commitments:
+- **Changes requiring user approval:**
 
 ## Monthly review completion
 
 - **Review date/time:**
 - **60-minute review completed:** Yes / No
+- **Evaluation approved and saved:** Yes / No / Pending
 - **Next month's plan approved:** Yes / No / Pending

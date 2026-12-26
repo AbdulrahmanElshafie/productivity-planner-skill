@@ -1,50 +1,72 @@
 ---
 type: historical-performance
-last_updated: {{date}}
+last_updated:
 ---
 
 # Historical Performance
 
-> Maintain evidence, not impressions. Unknown outcomes must remain unknown until the user provides a report or reliable evidence is found.
+> Maintain evidence, not impressions. Unknown outcomes remain unknown until confirmed. Task completion is supporting execution evidence, not proof of goal achievement.
 
 ## Summary metrics
 
-| Period | Goals committed | Goals achieved | Partial | Not achieved | Unknown | Achievement rate (definition) | Source / confidence |
-|---|---:|---:|---:|---:|---:|---:|---|
-|  |  |  |  |  |  |  |  |
+| Period | Goals committed | Achieved | Partial | Not achieved | Unknown | Goal achievement rate (definition) | Source / confidence |
+|---|---:|---:|---:|---:|---:|---|---|
+| | | | | | | | |
 
 ## Comparable goal history
 
-| Goal ID / link | Period | Goal type | Planned result | Actual result | Status | Planned effort | Actual effort | Main variance / blocker | Report available? |
+| Goal ID / link | Period | Goal type | Planned result | Actual result | Status | Planned effort | Actual effort | Variance / blocker | Report available? |
 |---|---|---|---|---|---|---:|---:|---|---|
-|  |  |  |  |  |  |  |  |  |  |
+| | | | | | | | | | |
 
-## Task execution evidence
+## Task execution evidence (TickTick CLI)
 
-| Period | TickTick project/list | Completed | Total in scope | Overdue / carried over | Estimate accuracy | Query date |
+| Period | Project/list | Completed | Total in scope | Overdue/carried | Completion rate definition | Query date |
 |---|---|---:|---:|---:|---|---|
-|  |  |  |  |  |  |  |
+| | | | | | | |
 
-> Task completion is supporting evidence; it is not automatically equivalent to achieving the parent goal.
+## Plan reliability and estimate accuracy
+
+| Period / category | Planned items | Known outcomes | Completed as planned | Estimated effort | Actual effort | Variance / error | Sample size |
+|---|---:|---:|---:|---:|---:|---|---:|
+| | | | | | | | |
+
+## Capacity observations
+
+- **Typical sustainable goal-work hours/week:**
+- **Observed range:**
+- **Comparable periods used:**
+- **Typical task-estimate variance:**
+- **Strongest focus conditions/windows:**
+- **Recurring overcommitment patterns:**
+- **Frequent external blockers:**
+- **Routine/capacity changes:**
+- **Confidence and limitations:**
+
+## Well-being and context observations (user-reported)
+
+| Period | Positive experiences / enablers | Difficult experiences / obstacles | Reported effects | Energy/focus/stress trend | Context / confidence |
+|---|---|---|---|---|---|
+| | | | | | |
 
 ## Missing reports / retrospective requests
 
 | Period / work record | What exists | Missing information | Questions asked | User response / report link | Status |
 |---|---|---|---|---|---|
-|  |  |  |  |  |  |
+| | | | | | |
 
-## Capacity and estimate calibration
+## Review and calibration log
 
-- **Typical sustainable goal-work hours per week:**
-- **Observed range:**
-- **Typical task estimate error:**
-- **Strongest focus periods:**
-- **Recurring overcommitment patterns:**
-- **Frequent external blockers:**
-- **Changes in routine/capacity:**
+| Date | Period reviewed | Finding | Proposed/default change | Evidence / sample | User approval | Profile link |
+|---|---|---|---|---|---|---|
+| | | | | | | |
 
-## Review log
+## Metric definitions and cautions
 
-| Date | Period reviewed | Finding | Planning rule / estimate changed | Evidence link |
-|---|---|---|---|---|
-|  |  |  |  |  |
+- Goal achievement rate = achieved goals / goals with known outcomes.
+- Task completion rate = completed tasks / in-scope tasks with known final states.
+- Plan reliability = planned items completed as planned / planned items with known outcomes (define partials).
+- Estimate error = absolute(actual − estimated) / estimated × 100, only when estimated effort is greater than zero and actual effort is known.
+- Unknown outcomes must be counted and reported separately, not silently included as failures or successes.
+- Always state period, scope, denominator, exclusions, data sources, and sample size.
+- Do not recalibrate long-term capacity from one unusually good or bad day.
