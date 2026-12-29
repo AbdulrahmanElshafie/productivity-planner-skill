@@ -1,6 +1,25 @@
 # Productivity Planner Skill
 
+<p align="center">
+  <img src="assets/productivity-planner-cover.svg" alt="Productivity Planner — Plan with intent. Execute with focus. Learn and adapt." width="100%">
+</p>
+
 A portable Agent Skill for sustainable, evidence-based personal planning. It decomposes goals into milestones, creates one active week of realistic schedules at a time, coordinates Obsidian, TickTick, and Google Calendar, and improves planning through daily, weekly, monthly, and annual reviews and evaluation.
+
+## How the skill works
+
+<p align="center">
+  <img src="assets/productivity-planner-workflow.svg" alt="Productivity Planner workflow: planning, scheduling, execution, reviews, evaluation, and rescheduling." width="100%">
+</p>
+
+1. **Plan:** Turn goals into SMART outcomes and measurable year/month/week milestones, grounded in historical results and available capacity.
+2. **Schedule:** Confirm routine and fixed commitments first, then turn the next week's milestones into realistic daily tasks and calendar blocks.
+3. **Execute:** Focus on up to two Main and two Secondary tasks per day, preserve transition breaks and backup capacity, and complete a short daily report.
+4. **Review:** Reconcile completed tasks with the plan and capture positive and difficult experiences, their effects, blockers, and actual outcomes.
+5. **Evaluate:** Learn from trends to recalibrate sustainable capacity, estimates, routine, and working defaults.
+6. **Adapt:** When circumstances change, reassess goals and dependencies, propose a revised plan, and reschedule only after approval.
+
+**User approval is required before every change.** The skill previews the exact updates, obtains approval, applies them, and verifies the results. It does not silently create, move, drop, or rewrite plans or tasks.
 
 ## Package structure
 
@@ -8,6 +27,7 @@ A portable Agent Skill for sustainable, evidence-based personal planning. It dec
 - `workflows/` — planning, scheduling, rescheduling, reviews, and evaluation procedures.
 - `references/` — integration discovery contract and shared data model.
 - `templates/` — Obsidian-ready Markdown templates for routine, goals, plans, reports, performance, profile, and change history.
+- `assets/` — editable SVG cover and workflow diagram used in this README.
 
 ## Install
 
