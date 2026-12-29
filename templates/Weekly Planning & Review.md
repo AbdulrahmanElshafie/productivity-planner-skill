@@ -1,45 +1,45 @@
 ---
 type: weekly-plan-review
 status: draft
-week_label: {{date:gggg-[W]ww}}
-period_start: 
-period_end: 
 week_start_day: Saturday
 week_end_day: Friday
-parent_month: 
-parent_year: 
+period_start:
+period_end:
+parent_month:
+parent_year:
 goal_ids: []
 ---
 
-# Weekly Planning & Review — {{date:gggg-[W]ww}}
+# Weekly Planning & Review
 
-> **Authoritative week range:** Saturday __________ through Friday __________. The week label is descriptive; explicit dates define this Saturday–Friday period.
+> The authoritative week is the explicit configured start/end date range. Default: Saturday through Friday. The week label is descriptive only.
 
 ## Plan
 
-**Main focus:**  
+**Main focus:**
 **Priorities:**
 
-### Goals
+### Weekly outcomes
 
-- [ ] **Weekly outcome 1:**
+- [ ] **Outcome 1:**
   - Metric / definition of done:
-  - Parent monthly / annual milestone:
-  - Due date:
+  - Parent milestone:
+  - Target date:
   - Estimated effort:
-- [ ] **Weekly outcome 2:**
+- [ ] **Outcome 2:**
   - Metric / definition of done:
-  - Parent monthly / annual milestone:
-  - Due date:
+  - Parent milestone:
+  - Target date:
   - Estimated effort:
 - [ ] **Additional outcome (only if capacity supports it):**
   - Metric / definition of done:
   - Parent milestone:
 
-### Historical capacity check
+### Historical capacity and achievability
 
 - **Comparable goals reviewed:**
-- **Historical completion rate (definition and sample size):**
+- **Historical goal-achievement rate (definition, period, sample size):**
+- **TickTick task-completion evidence (supporting only):**
 - **Estimated available goal-work hours:**
 - **Expected task effort:**
 - **Achievability rating / confidence:**
@@ -47,85 +47,93 @@ goal_ids: []
 
 ### Predetermined commitments — schedule first
 
-| Date | Commitment | Start | End | Source | Fixed / movable? | Confirmed? |
+| Date | Commitment | Start | End | Source (routine / Calendar / TickTick / user) | Fixed/movable? | Confirmed? |
 |---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |
+| | | | | | | |
 
 - **Calendar range checked:**
-- **TickTick dated tasks checked:**
-- **Routine file reviewed / last confirmed:**
-- **User confirmed schedule completeness:** Yes / No — date:
+- **TickTick dated tasks checked via CLI:**
+- **Routine reviewed / last confirmed:**
+- **New/off-calendar commitments asked about:**
+- **User confirmed completeness / date:**
+- **Timezone:**
 
 ### Backup allocation
 
-| Date | Protected? | Existing routine / fixed commitments | Backup use, if any |
+| Date/capacity block | Protected? | Existing routine/fixed commitments | Approved backup use |
 |---|---|---|---|
-|  | Yes / No |  |  |
-|  | Yes / No |  |  |
+| | Yes / No | | |
+| | Yes / No | | |
 
 - **Weekly reserve:** 2 day-equivalents
 - **Reserve remaining:**
-- **No normal goal work scheduled on protected dates:** Yes / No
+- **No normal goal work on protected reserve:** Yes / No
+- **Monthly/annual accounting is a roll-up, not additional reserve:** Yes / No
 
 ### Daily execution plan
 
-| Day | Main item 1 | Main item 2 | Secondary 1 | Secondary 2 | Daily report (10 min) | Protected buffer? |
+| Day/date | Main 1 | Main 2 | Secondary 1 | Secondary 2 | Report (10 min) | Protected backup? |
 |---|---|---|---|---|---|---|
-| Saturday |  |  |  |  |  |  |
-| Sunday |  |  |  |  |  |  |
-| Monday |  |  |  |  |  |  |
-| Tuesday |  |  |  |  |  |  |
-| Wednesday |  |  |  |  |  |  |
-| Thursday |  |  |  |  |  |  |
-| Friday |  |  |  |  |  |  |
+| | | | | | | |
 
 ### Detailed time blocks
 
-| Date | Start | End | Task / commitment | Priority / type | Related goal / milestone | TickTick task ID | Calendar event ID |
+| Date | Start | End | Task/commitment | Priority/type | Goal/milestone | TickTick task ID | Calendar event ID |
 |---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |  |
+| | | | | | | | |
 
-- **Transition gaps (15–30 minutes) verified:** Yes / No
-- **Daily reports scheduled for all 7 days:** Yes / No
-- **Weekly review & planning session (45 minutes):**
+- **15–30-minute transitions verified:** Yes / No
+- **Daily reports scheduled:** Yes / No
+- **Weekly review/planning (45 minutes):**
 - **Remaining unscheduled capacity:**
 - **Tasks intentionally not scheduled:**
+- **Schedule approval:** Yes / No / Pending
 
 ## Review
 
-### Positive Points
+### Positive things and enablers
 
-- 
+- **What went well:**
+- **Why it helped / effect on the user:**
+- **What should be repeated:**
 
-### Negative Points
+### Negative things and obstacles
 
-- 
+- **What happened:**
+- **Effect on the user and work:**
+- **Personal/context, external, planning, or execution factor (if known):**
+- **Expected to continue?**
 
 ### Outcomes and evidence
 
 | Weekly goal | Result (Achieved / Partial / Not achieved / Unknown) | Evidence | Reason for variance |
 |---|---|---|---|
-|  |  |  |  |
+| | | | |
 
-### Capacity and execution
+### Capacity, execution, and well-being
 
-- **Tasks completed / total tasks (define scope):**
+- **Tasks completed / total in scope (definition):**
+- **Goals achieved / goals with known outcomes:**
 - **Planned vs actual hours:**
+- **Estimate accuracy observations:**
 - **Backup capacity used / remaining:**
+- **Energy/focus/stress observations (user-reported):**
 - **Unexpected events / changed priorities:**
 - **What should change next week?**
 
-## Next Steps
+## Next steps — proposed
 
-- [ ] Carry forward as a priority:
-- [ ] Re-scope or re-estimate:
+- [ ] Carry forward critical unfinished goals:
+- [ ] Re-scope / re-estimate:
 - [ ] Defer non-dependent work:
 - [ ] Resolve dependencies / blockers:
-- [ ] Update monthly / annual milestones if needed:
-- [ ] Prepare next Saturday–Friday plan:
+- [ ] Update monthly/annual milestones if needed:
+- [ ] Prepare next week:
+- **Changes requiring user approval:**
 
 ## Weekly review completion
 
 - **Review date/time:**
 - **45-minute review completed:** Yes / No
+- **Next week's fixed commitments checked and confirmed:** Yes / No / Pending
 - **Next week's plan approved:** Yes / No / Pending

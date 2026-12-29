@@ -1,56 +1,94 @@
 # Productivity Planner Skill
 
-A tool-agnostic productivity planning skill designed to run primarily alongside an Obsidian vault, with TickTick for actionable tasks and Google Calendar for time blocks and fixed events.
+<p align="center">
+  <img src="assets/productivity-planner-cover.svg" alt="Productivity Planner — Plan with intent. Execute with focus. Learn and adapt." width="100%">
+</p>
 
-## Package contents
+A portable Agent Skill for sustainable, evidence-based personal planning. It decomposes goals into milestones, creates one active week of realistic schedules at a time, coordinates Obsidian, TickTick, and Google Calendar, and improves planning through daily, weekly, monthly, and annual reviews and evaluation.
 
-- `SKILL.md` — core behavior, goal decomposition, SMART validation, scheduling rules, approvals, reviews, and integration contract.
-- `templates/` — Obsidian-ready Markdown templates for routine, goal intake, daily/weekly/monthly/yearly plans and reviews, and historical performance.
+## How the skill works
+
+<p align="center">
+  <img src="assets/productivity-planner-workflow.svg" alt="Productivity Planner workflow: planning, scheduling, execution, reviews, evaluation, and rescheduling." width="100%">
+</p>
+
+1. **Plan:** Turn goals into SMART outcomes and measurable year/month/week milestones, grounded in historical results and available capacity.
+2. **Schedule:** Confirm routine and fixed commitments first, then turn the next week's milestones into realistic daily tasks and calendar blocks.
+3. **Execute:** Focus on up to two Main and two Secondary tasks per day, preserve transition breaks and backup capacity, and complete a short daily report.
+4. **Review:** Reconcile completed tasks with the plan and capture positive and difficult experiences, their effects, blockers, and actual outcomes.
+5. **Evaluate:** Learn from trends to recalibrate sustainable capacity, estimates, routine, and working defaults.
+6. **Adapt:** When circumstances change, reassess goals and dependencies, propose a revised plan, and reschedule only after approval.
+
+**User approval is required before every change.** The skill previews the exact updates, obtains approval, applies them, and verifies the results. It does not silently create, move, drop, or rewrite plans or tasks.
+
+## Package structure
+
+- `SKILL.md` — portable entry point, operating rules, workflow router, defaults, and approval policy.
+- `workflows/` — planning, scheduling, rescheduling, reviews, and evaluation procedures.
+- `references/` — integration discovery contract and shared data model.
+- `templates/` — Obsidian-ready Markdown templates for routine, goals, plans, reports, performance, profile, and change history.
+- `assets/` — editable SVG cover and workflow diagram used in this README.
 
 ## Install
 
-1. Place the `productivity-planner` folder in the skills directory recognized by the agent you use. Skill discovery and installation paths differ between agents; use that agent's current documentation rather than assuming a universal path.
-2. Keep the `templates/` folder with the skill, or copy its contents into the Obsidian vault's templates folder.
-3. Configure the agent with authorized access to:
-   - the Obsidian vault (filesystem access or an Obsidian connector/API with read and write permissions);
-   - TickTick (read tasks/history and create/update tasks);
-   - Google Calendar (read events/availability and create events).
-4. Confirm the vault path and the folders where existing plans and reports live. The skill should preserve the existing structure rather than moving files.
-5. Fill in `templates/Daily Routine.md` in the vault and confirm that it is accurate. The assistant must not create a detailed schedule until this is complete.
-6. Let the assistant inspect historical Obsidian reports and TickTick completion records. Resolve missing retrospective reports before using those periods to rate achievability.
+1. Place the `productivity-planner-skill` directory in the skills directory supported by your agent.
+2. Keep all folders and relative paths intact. The skill loads workflow/reference files on demand.
+3. Give the agent authorized access to the Obsidian vault and Google Calendar.
+4. Install/configure the TickTick CLI required by your environment. The skill strictly requires the CLI for every TickTick read and write; it will not fall back to MCP/API/browser access.
+5. Confirm the Obsidian vault root, existing note folders, templates, TickTick CLI authentication, Calendar permissions, and Calendar timezone.
+6. Complete/confirm `templates/Daily Routine.md` and `templates/Productivity Profile & Operating Defaults.md` in the vault, or map the skill to equivalent existing notes.
+7. Let the agent inspect historical Obsidian plans/reports and TickTick completion records. Resolve missing retrospective reports before using those periods to rate achievability.
+
+Agent-specific installation folders and tool discovery differ. Do not assume a universal CLI, MCP server, or plugin name. The agent must inspect current documentation/help and use only methods actually available and authorized.
 
 ## First run
 
-The assistant should:
+The agent should:
 
-1. Locate the routine, plans, reports, and historical records.
-2. Audit the current folder/template conventions and the connected TickTick and Google Calendar structures.
-3. Ask for missing routine, schedule, history, timezone, or goal information.
-4. Validate requested goals against SMART and assess achievability using evidence.
-5. Build the requested hierarchy and draft the next active Saturday–Friday week.
-6. Show the full draft and wait for explicit approval.
-7. Only after approval, write the plan, create TickTick tasks, and create/verify Google Calendar time blocks.
+1. Read the root `SKILL.md` and the relevant workflow module.
+2. Discover the Obsidian and Google Calendar access methods and the installed TickTick CLI.
+3. Audit vault folders, templates, task lists/projects, recurring commitments, timezone, and sync behavior.
+4. Locate the routine, productivity profile, existing plans, reports, and historical records.
+5. Ask for missing routine/commitment/history/goal information. Do not infer free time from an empty calendar.
+6. Validate goal SMART status and assess achievability from evidence.
+7. At a new month, complete the previous month's review/evaluation and confirm the new month's fixed commitments. At a new week, confirm that week's fixed commitments again.
+8. Preview all proposed writes and obtain explicit user approval before making any changes.
+9. Verify changes in each system and report partial failures honestly.
 
-## User-approved planning defaults
+## Confirmed planning defaults
 
-- Week: Saturday–Friday.
+- Week: Saturday–Friday; configurable by the user.
 - Year: January–December; month: calendar month.
-- Weekly reserve: 2 protected day-equivalents per week.
-- Monthly reserve: 8–10 day-equivalents, rolled up from weekly reserves.
+- Timezone: read from Google Calendar; current user default is Africa/Cairo.
+- Weekly reserve: 2 protected day-equivalents.
+- Monthly reserve: normally 8–10 day-equivalents rolled up from weekly reserves.
 - Annual reserve: 104 day-equivalents across 52 weekly cycles.
-- Daily structure: maximum of 2 Main and 2 Secondary goal-work items.
-- Between new task blocks: 15–30 minutes.
-- Daily report: 10 minutes, last productivity block of the day.
-- Weekly review/planning: 45 minutes, near Friday.
+- Monthly and annual reserves are roll-ups, not additional capacity. Boundary weeks must be counted without double-counting.
+- Daily structure: maximum 2 Main and up to 2 Secondary goal-work items.
+- Between task blocks: 15–30 minutes.
+- Daily report: 10 minutes, last planned productivity block of the day.
+- Weekly review/planning: 45 minutes.
 - Monthly review/planning: 60 minutes.
 - Annual review/planning: 90 minutes.
-- Writes to Obsidian, TickTick, and Google Calendar require approval of the exact preview first.
-- Historical assessment uses both Obsidian and TickTick.
+- All writes and plan changes require approval of the exact proposal first.
 
-## Important implementation notes
+## Critical implementation rules
 
-- The two weekly reserve days are the source of the monthly and annual reserve totals. Never add monthly or annual reserve dates on top of the weekly reserve.
-- Saturday–Friday weeks cross calendar months and years. Store explicit period start/end dates. Do not rely on ISO week numbering to calculate the user's non-standard week boundaries.
-- Before scheduling, verify whether TickTick syncs timed tasks to Google Calendar. Avoid creating duplicate calendar events.
-- If the agent cannot read/write one of the three systems, disclose the limitation and do not claim the workflow was completed there.
-- The assistant must re-check current calendar availability immediately before committing an approved plan.
+- **TickTick CLI only:** discover and use the installed CLI for every TickTick operation. If it is unavailable, stop the affected action and disclose the blocker; never silently fall back.
+- **Fixed commitments first:** inspect routine, Calendar, and dated TickTick tasks at every new week and month. Ask the user to confirm the inventory is complete before scheduling.
+- **Monthly gate:** the previous month's review and evaluation must be completed before finalizing the new month's plan.
+- **Daily report:** read completed TickTick tasks, reconcile conflicts, ask about positive/negative experiences and their effects, prepare the report and proposed changes, obtain approval, update, and verify.
+- **Work on hold:** reschedule in TickTick and update related Obsidian documents and affected Calendar blocks after approval. Record the reason and old/new schedule.
+- **Sustainable planning:** balance goal progress with sleep, recovery, personal commitments, and self-reported well-being.
+- **History:** preserve original plans/reports and append material changes with the reason and approval.
+- **Synchronization:** verify TickTick↔Calendar behavior before creating matching events; prevent duplicates.
+
+## Validate the skill
+
+The Agent Skills project provides a reference validator. From the parent directory, run:
+
+```bash
+skills-ref validate ./productivity-planner-skill
+```
+
+This package can also be checked manually for YAML frontmatter, directory/name agreement, and relative links. Availability of `skills-ref` depends on the local environment.
